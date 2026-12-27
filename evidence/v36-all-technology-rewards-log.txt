@@ -1,0 +1,45 @@
+v36 full technology reward audit/test
+Test APK: Haunt-offline-v36-test1.apk, same signed bytes/SHA-256 as final v36. Device emulator-5558 Android 11 root 2340x1080.
+
+A. v35-shaped legacy save (all 36 technologies had is_unlock=2 / stored state 2; only Class21 id23 had a reward marker; talent_points=5; numeric reward fields absent). v36 one-time migration revision 1 -> 2 on first process start.
+Actual log excerpts:
+[offline] account store loaded from /storage/emulated/0/Android/data/com.yiya.Haunt/files/haunt_offline_accounts.json
+[offline] technology reward migrated: id=10 class=22 value=5 -> train_up 100->105
+[offline] technology reward migrated: id=22 class=20 value=4 -> pet 4 unlocked
+[offline] technology reward migrated: id=32 class=10 value=1 -> gem_room 1->2
+[offline] technology reward migrated: id=33 class=11 value=1 -> gem_workernum 1->2
+[offline] technology reward migrated: id=8 class=14 value=1 -> train_workernum 1->2
+[offline] technology reward migrated: id=35 class=15 value=3 -> food_bagup 20->23
+[offline] technology reward migrated: id=18 class=12 value=1 -> expedition_workernum 1->2
+[offline] technology reward migrated: id=34 class=13 value=1 -> food_workernum 1->2
+[offline] technology reward migrated: id=6 class=18 value=nil -> training machine flag completed
+[offline] technology reward migrated: id=7 class=17 value=nil -> training machine flag completed
+[offline] technology reward migrated: id=21 class=20 value=2 -> pet 2 unlocked
+[offline] technology reward migrated: id=20 class=20 value=6 -> pet 6 already owned
+[offline] technology reward migrated: id=24..29 class=21 value=5 -> talent_points 5->35 in total
+[offline] local accounts loaded: 1
+
+Pulled account JSON after migration:
+gem_workernum=2; train_workernum=2; food_workernum=2; expedition_workernum=3;
+food_bagup=26; train_up=135; gem_room=3; talent_points=35; tech points=100;
+all eight lock flags=1; pets=[3,6,7,10,4,2]; technologies state all2;
+technology_rewards has 36 entries; technology_rewards_revision=2.
+All numeric values matched the expected sum from Technology Class/ClassValue.
+
+Second cold start after migration: no `technology reward migrated` lines; all fields unchanged (no duplicate rewards).
+UI after login showed 天赋点:35 with completed yellow technology nodes (v36-all-tech-migrated-ui.png).
+
+B. Live non-talent unlock. Fixture: v36 migrated state with all tech complete except id21 (Class20, value2, 磁铁), pet2 removed from record.pets, revision already2, reward markers for other35.
+Opened story -> cat talent -> technology tree -> clicked incomplete 新伙伴 node -> description 磁铁 -> 确定.
+Actual log:
+18:43:25.822 [offline] process id=5132
+18:43:25.824 [offline] technology unlocked instantly: id=21 class=20 cost=10 remaining=90 talent_points=35 trigger=20/2 reward=pet 2 unlocked
+18:43:25.825 [offline] deliver 7649
+18:43:25.855 [offline] deliver 7650
+18:43:25.855 21--20--2--2
+18:43:25.855 unlock_trigger_type20
+18:43:25.855 解锁了新宠物 npc.pet_id =2 v.unlock_trigger_value =2
+UI showed full progress and 已解锁完成 (v36-live-pet-unlock-complete.png).
+Pulled account JSON: pets=[3,6,7,10,4,2], technologies["21"]=2, technology_rewards["21"]=true, tech points=100->90, markers=36, revision2; other migrated numeric fields unchanged.
+
+Note: earlier v35 only fixed Class21; v36 expands the durable effect handler to every reward class in the shipped Technology table and seeds/bridges the adjusted fields through buildAccountInfo so they survive login.

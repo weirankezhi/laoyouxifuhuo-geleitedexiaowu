@@ -1,0 +1,22 @@
+v35 live unlock (v35-test1, SHA-256 9f7d18b22b6924461ef7c2959a3f7487b6b0a3b01151c2f9a9bda2329bb5e2bf; final v35 built from the same source)
+Device: default VM emulator-5558, Android 11 root, 2340x1080. Account trainer3.
+
+18:28:22.018 [offline] process id=5132
+18:28:22.021 [offline] technology unlocked instantly: id=23 cost=10 remaining=90 talent_points=5 trigger=21/5
+18:28:22.021 [offline] deliver 7649
+18:28:22.044 [offline] deliver 7650
+UI immediately after: 天赋点: 5, progress full, "已解锁完成"
+Screenshot: v35-tech-talent-points5-unlocked.png
+
+Account JSON after unlock:
+technology_points=90, talent_points=5, technologies={"23":2}, technology_rewards={"23":true}, technology_rewards_revision=1
+
+After force-stop and a fresh login/opening the cat talent panel:
+天赋点: 5 persisted
+Screenshot: v35-talent-points5-after-restart.png
+
+Legacy-save migration test (old v34 shape: technology_points=90, technologies={"23":1}, no reward marker):
+18:30:17.284 [offline] technology reward migrated: id=23 talent+5 total=5
+After migration JSON:
+technology_points=90, talent_points=5, technologies={"23":2}, technology_rewards={"23":true}, technology_rewards_revision=1
+After another process restart no migration log and talent_points remained 5 (not granted twice).

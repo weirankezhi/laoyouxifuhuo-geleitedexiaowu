@@ -1,0 +1,13 @@
+v34 identity-based hand-card detection (emulator-5558, Android 11, 2340x1080, test4 binary = final v34 SHA-256 8192B989...067D68)
+
+12-26 15:42:01.515 21892 21921 I Unity : 15:42:01.515-835: [offline] quick deploy card wrapper installed
+12-26 15:42:11.517 21892 21921 I Unity : 15:42:11.517-273: [offline] quick deploy selected toy=c_dashetou energy=30
+12-26 15:42:31.886 21892 21921 I Unity : 15:42:31.885-388: [offline] quick deploy: field press passed to original intro (满月)
+12-26 15:42:31.891 21892 21921 I Unity : 15:42:31.891-388: [offline] quick deploy: field press passed to original intro (满月)
+15:42:31.886 BattleView.CSCallshowAttribute
+15:42:31.891 BattleView.CSCallshowAttribute
+12-26 15:43:10.680 21892 21921 I Unity : 15:43:10.679-514: [offline] quick deploy placed toy=c_dashetou at grid x=11.617776870728 y=-0.32999974489212
+
+Screenshot evidence captured during held touch on lower-row field toy:
+challenge_work/evidence/v34-lower-row-toy-intro.png  (right info panel: 满月 / 生命50 / 当前生命50 / 攻击35 / 行动间隔2 / 不能再胖了...)
+challenge_work/evidence/v34-after-quickdeploy-win.png (same battle ended in victory after quick-deployed toy was placed)
